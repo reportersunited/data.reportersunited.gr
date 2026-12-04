@@ -1863,13 +1863,14 @@ function updateStats() {
 }
 
 clearBtn.addEventListener('click', function () {
+  userFilter = true;
   searchInput.value = '';
   searchOwner = '';
   countrySel.value = '';
   hideSugg();
   applyFilters();
 });
-countrySel.addEventListener('change', function () { searchOwner = ''; if (!countrySel.value) searchInput.value = ''; applyFilters(); });
+countrySel.addEventListener('change', function () { userFilter = true; searchOwner = ''; if (!countrySel.value) searchInput.value = ''; applyFilters(); });
 
 /* ============================================================
    SEARCH - icon opens the bar; sites, owners, countries + places (geocoder)
@@ -2332,6 +2333,9 @@ function onViewChanged() { /* no per-view state to refresh */ }
 /* ============================================================
    LOADING
 ============================================================ */
+var DEFAULT_COUNTRY = 'Ελλάδα';
+var userFilter = false;
+
 function loadSites(csvText, isFallback) {
   sites = parseCSV(csvText);
   if (!sites.length) { sites = parseCSV(SAMPLE_CSV); isFallback = true; }
@@ -2357,6 +2361,7 @@ function loadSites(csvText, isFallback) {
   updateStats();
   updateLegend();
   applyStartView();
+  if (!userFilter && DEFAULT_COUNTRY) { countrySel.value = DEFAULT_COUNTRY; if (countrySel.value) applyFilters(); }
 }
 
 loadSites(SAMPLE_CSV, false);
