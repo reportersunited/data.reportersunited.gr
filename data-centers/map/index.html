@@ -577,7 +577,7 @@
   <div id="stats">
     <div class="stat">
       <div class="num" id="stat-sites">0</div>
-      <div class="lbl">ΝΤΑΤΑ ΣΕΝΤΕΡΣ</div>
+      <div class="lbl">ΝΤΑΤΑ ΣΕΝΤΕΡ</div>
     </div>
     <div class="stat">
       <div class="num" id="stat-emissions">0</div>
@@ -1782,7 +1782,6 @@ function applyStartView() {
     animate: false
   });
   /* start one zoom level closer */
-  map.setZoom(Math.min(map.getZoom() + 1, SETTINGS.MAX_ZOOM), { animate: false });
 }
 
 btnReset.addEventListener('click', function () {
@@ -1915,7 +1914,7 @@ function localMatches(q) {
   var ss = sites.filter(function (x) { return norm(x.name).indexOf(nq) !== -1; })
     .sort(function (a, b) { return b.emissions - a.emissions; }).slice(0, 5);
   for (i = 0; i < ss.length; i++)
-    out.push({ kind: 'site', group: 'ΝΤΑΤΑ ΣΕΝΤΕΡΣ', label: ss[i].name, sub: ss[i].owner + ' - ' + ss[i].country, site: ss[i] });
+    out.push({ kind: 'site', group: 'ΝΤΑΤΑ ΣΕΝΤΕΡ', label: ss[i].name, sub: ss[i].owner + ' - ' + ss[i].country, site: ss[i] });
   pick(oMap, 'owner', 'ΙΔΙΟΚΤΗΤΕΣ');
   return out;
 }
